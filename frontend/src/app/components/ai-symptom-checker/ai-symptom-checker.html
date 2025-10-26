@@ -1,0 +1,72 @@
+<div class="ai-wrapper">
+  <header class="ai-header">
+    <h2>🤖 AI Health Assistant</h2>
+    <p>Describe or speak your symptoms for instant AI-powered health guidance.</p>
+  </header>
+
+  <section class="ai-input-section">
+    <div class="voice-input-box">
+      <textarea
+        [(ngModel)]="symptoms"
+        placeholder="Describe or speak your symptoms (e.g., fever, cough, headache)..."
+      ></textarea>
+
+      <!-- 🎙️ Voice Input Button -->
+      <button
+        type="button"
+        class="mic-btn"
+        (click)="startVoiceRecognition()"
+        [class.listening]="isListening"
+      >
+        🎙️
+      </button>
+    </div>
+
+    <button (click)="analyzeSymptoms()" [disabled]="isLoading || !symptoms">
+      {{ isLoading ? 'Analyzing...' : 'Analyze Symptoms' }}
+    </button>
+  </section>
+
+  <!-- ✅ Show AI Result -->
+  @if (result) {
+    <section class="ai-result">
+      <h3>🩺 Possible Conditions:</h3>
+      <ul>
+        @for (illness of result.conditions; track $index) {
+          <li>{{ illness }}</li>
+        }
+      </ul>
+
+      <h3>💊 Recommended Medicines:</h3>
+      <ul>
+        @for (med of result.medicines; track $index) {
+          <li>{{ med }}</li>
+        }
+      </ul>
+
+      <h3>🕒 Visit Recommendation:</h3>
+      <p>{{ result.visitAdvice }}</p>
+
+      <h3>❤️ Risk Level:</h3>
+      <p class="risk" [class.low]="result.riskLevel === 'Low'"
+                     [class.medium]="result.riskLevel === 'Medium'"
+                     [class.high]="result.riskLevel === 'High'">
+        {{ result.riskLevel }}
+      </p>
+
+      <h3>👨‍⚕️ Suggested Doctor:</h3>
+      <p>{{ result.suggestedDoctor }}</p>
+
+      <h3>💡 General Advice:</h3>
+      <p>{{ result.advice }}</p>
+
+      <!-- 🔊 Read Again Button -->
+      <button class="read-btn" (click)="speakResult(result)">🔊 Read Aloud Again</button>
+    </section>
+  }
+
+  <!-- ⚠️ Error Section -->
+  @if (errorMessage) {
+    <section class="error">⚠️ {{ errorMessage }}</section>
+  }
+</div>

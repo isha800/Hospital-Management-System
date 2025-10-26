@@ -1,0 +1,155 @@
+.dashboard-wrapper {
+  padding: 30px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f8ff, #f8fbff);
+  font-family: 'Poppins', sans-serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0077cc;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.subtitle {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.logout-btn {
+  background: white;
+  color: #0077cc;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.logout-btn:hover {
+  background: #e3f2fd;
+}
+
+/* ======= CARD GRID ======= */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  box-shadow: 0 4px 15px rgba(0,119,204,0.1);
+  transition: all 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0,119,204,0.15);
+}
+
+.icon {
+  font-size: 36px;
+  background: #e3f2fd;
+  color: #0077cc;
+  border-radius: 12px;
+  padding: 10px;
+  width: 55px;
+  height: 55px;
+  text-align: center;
+}
+
+.info h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #0077cc;
+  font-weight: 600;
+}
+.info p {
+  margin: 2px 0;
+  color: #37474f;
+  font-size: 14px;
+}
+.empty {
+  color: #90a4ae;
+  font-style: italic;
+}
+
+.card h1 {
+  color: #1d3557;
+  font-size: 36px;
+  margin: 10px 0 0;
+}
+
+.notifications ul {
+  padding-left: 20px;
+  margin: 5px 0;
+}
+.notifications li {
+  color: #37474f;
+  font-size: 14px;
+}
+
+/* Loader */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e0e0e0;
+  border-top: 4px solid #0077cc;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+/* 🤖 AI Assistant Card */
+.card.ai-assistant {
+  background: linear-gradient(135deg, #0077cc, #00bcd4);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card.ai-assistant:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 18px rgba(0, 150, 255, 0.3);
+}
+.card.ai-assistant .icon.ai {
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 40px;
+}
+.card.ai-assistant h4 {
+  color: white;
+}
+.card.ai-assistant p {
+  color: #e3f2fd;
+}
+.ai-btn {
+  background: white;
+  color: #0077cc;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-top: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.ai-btn:hover {
+  background: #e3f2fd;
+}

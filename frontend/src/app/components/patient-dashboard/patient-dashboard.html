@@ -1,0 +1,82 @@
+<div class="dashboard-wrapper">
+  @if (!isLoading) {
+    <header class="header">
+      <div>
+        <h2>👋 Welcome, {{ user.name || 'Patient' }}</h2>
+        <p class="subtitle">Here’s your quick health overview</p>
+      </div>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </header>
+
+    <section class="cards-container">
+      <!-- 🗓️ Next Appointment -->
+      <div class="card next-appointment">
+        <div class="icon">🗓️</div>
+        <div class="info">
+          <h4>Next Appointment</h4>
+          @if (data.nextAppointment) {
+            <p><b>{{ data.nextAppointment.doctorName }}</b></p>
+            <p>{{ data.nextAppointment.date | date:'mediumDate' }} - {{ data.nextAppointment.time }}</p>
+          } @else {
+            <p class="empty">No upcoming appointment</p>
+          }
+        </div>
+      </div>
+
+      <!-- 📋 Total Appointments -->
+      <div class="card total-appointments">
+        <div class="icon">📋</div>
+        <div class="info">
+          <h4>Total Appointments</h4>
+          <h1>{{ data.totalAppointments }}</h1>
+        </div>
+      </div>
+
+      <!-- 👨‍⚕️ Assigned Doctor -->
+      <div class="card doctor">
+        <div class="icon">👨‍⚕️</div>
+        <div class="info">
+          <h4>Assigned Doctor</h4>
+          @if (data.assignedDoctor) {
+            <p><b>{{ data.assignedDoctor.name }}</b></p>
+            <p>{{ data.assignedDoctor.specialization }}</p>
+          } @else {
+            <p class="empty">Not assigned yet</p>
+          }
+        </div>
+      </div>
+
+      <!-- 🔔 Notifications -->
+      <div class="card notifications">
+        <div class="icon">🔔</div>
+        <div class="info">
+          <h4>Latest Notifications</h4>
+          @if (data.notifications.length > 0) {
+            <ul>
+              @for (n of data.notifications; track $index) {
+                <li>{{ n.message }}</li>
+              }
+            </ul>
+          } @else {
+            <p class="empty">No notifications yet</p>
+          }
+        </div>
+      </div>
+
+      <!-- 🤖 AI Health Assistant -->
+      <div class="card ai-assistant" >
+        <div class="icon ai">🤖</div>
+        <div class="info">
+          <h4>AI Health Assistant</h4>
+          <p>Check symptoms, get advice, and find the right doctor with AI.</p>
+          <button class="ai-btn" routerLink="/AI-powered">Launch AI Assistant</button>
+        </div>
+      </div>
+    </section>
+  } @else {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading dashboard...</p>
+    </div>
+  }
+</div>

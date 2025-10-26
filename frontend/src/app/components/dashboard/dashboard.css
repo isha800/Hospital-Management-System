@@ -1,0 +1,376 @@
+:root {
+  --primary: #1565c0;
+  --secondary: #00bfa6;
+  --danger: #dc3545;
+  --surface: #ffffff;
+  --on-surface: #2b2b2b;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-hover: rgba(0, 0, 0, 0.25);
+  --radius: 14px;
+}
+
+/* Smooth transitions & Material motion */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease,
+    transform 0.2s ease;
+  font-family: "Inter", "Roboto", "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+
+/* ===========================================================
+   NAVBAR
+   =========================================================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #1565c0, #00bfa6);
+  color: #ffffff;
+  padding: 16px 30px;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  margin-bottom: 40px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Notification Bell */
+.notification-bell {
+  font-size: 1.7rem;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease, filter 0.3s ease;
+}
+.notification-bell:hover {
+  transform: scale(1.15);
+  filter: brightness(1.3);
+}
+.notif-count {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background: #ff5252;
+  color: #fff;
+  border: 2px solid #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+
+/* Notification Dropdown */
+.notification-dropdown {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  background: var(--surface);
+  color: var(--on-surface);
+  border-radius: var(--radius);
+  width: 260px;
+  box-shadow: 0 6px 20px var(--shadow-hover);
+  overflow: hidden;
+  z-index: 200;
+}
+.notification-dropdown .notif-item {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+.notification-dropdown .notif-item:hover {
+  background: #f0f8ff;
+}
+.notification-dropdown .empty {
+  padding: 10px;
+  text-align: center;
+  color: gray;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: 0.3s ease;
+}
+.theme-toggle:hover {
+  background: #ffffff;
+  color: #1565c0;
+  box-shadow: 0 2px 6px rgba(255, 255, 255, 0.3);
+}
+
+/* Logout Button */
+.logout-btn {
+  background: #ffffff;
+  color: #1565c0;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.logout-btn:hover {
+  background: #1565c0;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+.header {
+  text-align: center;
+  margin-top: 80px;
+  margin-bottom: 30px;
+}
+.header h2 {
+  font-size: 2rem;
+  color: var(--on-surface);
+  font-weight: 600;
+}
+.header span {
+  color: var(--primary);
+}
+.subtitle {
+  color: gray;
+  font-size: 1rem;
+}
+
+/* ===========================================================
+   DASHBOARD CARDS
+   =========================================================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+  margin: 0 30px 50px;
+}
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 3px 8px var(--shadow);
+  cursor: pointer;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px var(--shadow-hover);
+}
+.card img {
+  height: 60px;
+  width: 60px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+.card h3 {
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.card .count {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 6px 0 10px;
+}
+.card button {
+  background: var(--secondary);
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.card button:hover {
+  background: #00a88f;
+}
+
+/* ===========================================================
+   ANALYTICS SECTION
+   =========================================================== */
+.analytics-section {
+  margin: 40px 30px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: 0 3px 8px var(--shadow);
+  padding: 25px;
+}
+.analytics-section h2 {
+  text-align: center;
+  color: var(--on-surface);
+  font-weight: 600;
+}
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+.chart-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 3px 8px var(--shadow);
+}
+.chart-card h4 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+/* ===========================================================
+   UPCOMING APPOINTMENTS
+   =========================================================== */
+.appointments-section {
+  margin: 70px 30px 50px;
+  position: relative;
+  z-index: 1;
+}
+.appointments-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--on-surface);
+  font-weight: 600;
+}
+.appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 3px 8px var(--shadow);
+}
+.appointments-table th {
+  background: linear-gradient(90deg, #1565c0, #00bfa6);
+  color: #ffffff;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.appointments-table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  color: var(--on-surface);
+}
+.appointments-table tr:hover {
+  background: #f5f9ff;
+}
+.no-data {
+  text-align: center;
+  color: var(--danger);
+  font-weight: bold;
+  padding: 20px;
+}
+
+/* ===========================================================
+   DARK MODE
+   =========================================================== */
+body.dark-theme {
+  --surface: #1e1e1e;
+  --on-surface: #f1f1f1;
+  --shadow: rgba(255, 255, 255, 0.05);
+  --shadow-hover: rgba(255, 255, 255, 0.1);
+  background-color: var(--surface);
+}
+
+body.dark-theme .navbar {
+  background: linear-gradient(90deg, #0d47a1, #00796b);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.08);
+}
+
+body.dark-theme .card,
+body.dark-theme .analytics-section,
+body.dark-theme .appointments-table {
+  background: #2b2b2b;
+  color: var(--on-surface);
+}
+
+body.dark-theme .appointments-table th {
+  background: linear-gradient(90deg, #0d47a1, #00796b);
+  color: #e0e0e0;
+}
+
+body.dark-theme .theme-toggle {
+  background: #444;
+  color: #fff;
+}
+/* ===========================================================
+   RESPONSIVE DESIGN
+   =========================================================== */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-right {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 18px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    margin: 20px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .header h2 {
+    font-size: 1.5rem;
+  }
+
+  .charts {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .appointments-section {
+    margin: 40px 15px;
+  }
+
+  .appointments-table th,
+  .appointments-table td {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  .notification-dropdown {
+    width: 200px;
+  }
+}

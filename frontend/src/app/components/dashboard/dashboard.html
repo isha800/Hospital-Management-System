@@ -1,0 +1,136 @@
+<nav class="navbar">
+  <div class="logo">🏥 MediLink AI</div>
+  <div class="nav-right">
+    <!-- 🔔 Notifications -->
+    <div class="notification-container">
+      <div class="notification-bell" (click)="toggleNotifications()" title="Notifications">
+        🔔
+        <span class="notif-count">{{ notifications.length }}</span>
+      </div>
+
+      @if (showNotifications) {
+        <div class="notification-dropdown">
+          @if (notifications.length === 0) {
+            <p class="empty">No new notifications</p>
+          } @else {
+            @for (n of notifications; track n) {
+              <div class="notif-item">
+                <p>{{ n.message }}</p>
+                <small>{{ n.date | date:'short' }}</small>
+              </div>
+            }
+          }
+        </div>
+      }
+    </div>
+    <!-- 🚪 Logout -->
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+  <h2>👑 Welcome, <span>Admin</span></h2>
+  <p class="subtitle">Here’s an overview of your hospital system</p>
+</header>
+
+<!-- ===================== DASHBOARD CARDS ===================== -->
+<section class="cards">
+  <div class="card home">
+    <img src="home.png" alt="home" />
+    <h3>Dashboard Overview</h3>
+    <button routerLink="/dashboard">Go to Home</button>
+  </div>
+
+  <div class="card doctors">
+    <img src="doctor.avif" alt="doctor" />
+    <h3>Doctors</h3>
+    <p class="count">{{ doctorCount }}</p>
+    <button routerLink="doctor">Manage Doctors</button>
+  </div>
+
+  <div class="card patients">
+    <img src="patient.webp" alt="patient" />
+    <h3>Patients</h3>
+    <p class="count">{{ patientCount }}</p>
+    <button routerLink="patient">Manage Patients</button>
+  </div>
+
+  <div class="card appointments">
+    <img src="appointment.avif" alt="appointment" />
+    <h3>Appointments</h3>
+    <p class="count">{{ appointmentCount }}</p>
+    <button routerLink="appointment">Manage Appointments</button>
+  </div>
+
+  <div class="card donors">
+    <img src="blood.jfif" alt="donor" />
+    <h3>Blood Donors</h3>
+    <p class="count">{{ donorCount }}</p>
+    <button routerLink="blood-donor">Manage Donors</button>
+  </div>
+
+  <div class="card profile">
+    <img src="profile.webp" alt="profile" />
+    <h3>My Profile</h3>
+    <button routerLink="profile">View Profile</button>
+  </div>
+</section>
+
+<!-- ===================== ANALYTICS SECTION ===================== -->
+<section class="analytics-section">
+  <h2>📊 Analytics Overview</h2>
+  <div class="charts">
+    <div class="chart-card">
+      <h4>Appointments Per Day</h4>
+      <canvas baseChart
+              [data]="appointmentChartData"
+              [labels]="appointmentChartLabels"
+              [type]="'bar'">
+      </canvas>
+    </div>
+
+    <div class="chart-card">
+      <h4>Doctors vs Patients</h4>
+      <canvas baseChart
+              [data]="userChartData"
+              [labels]="userChartLabels"
+              [type]="'doughnut'">
+      </canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== UPCOMING APPOINTMENTS ===================== -->
+<section class="appointments-section">
+  <h2>📅 Upcoming Appointments</h2>
+
+  <table class="appointments-table">
+    <thead>
+      <tr>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (appointments.length === 0) {
+        <tr>
+          <td colspan="4" class="no-data">No upcoming appointments found.</td>
+        </tr>
+      } @else {
+        @for (appt of appointments; track appt) {
+          <tr>
+            <td>{{ appt.patientName }}</td>
+            <td>{{ appt.doctorName }}</td>
+            <td>{{ appt.date | date:'mediumDate' }}</td>
+            <td>{{ appt.time }}</td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</section>
+
+<router-outlet></router-outlet>

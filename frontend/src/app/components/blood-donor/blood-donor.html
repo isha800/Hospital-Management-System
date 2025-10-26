@@ -1,0 +1,65 @@
+<div class="donor-wrapper">
+  <div class="top-bar">
+    <h2>🩸 Blood Donor Finder</h2>
+  </div>
+
+  <form [formGroup]="donorForm" (ngSubmit)="submit()" class="donor-form">
+    <input formControlName="name" placeholder="Name" />
+    <select formControlName="bloodGroup">
+      <option value="">Select Blood Group</option>
+      @for (g of bloodGroups; track g) {
+        <option [value]="g">{{ g }}</option>
+      }
+    </select>
+    <input formControlName="city" placeholder="City" />
+    <input formControlName="contactNo" placeholder="Contact No." />
+    <button type="submit" [disabled]="donorForm.invalid || isLoading">Add Donor</button>
+  </form>
+
+  <div class="filters">
+    <label>Filter by Group:</label>
+    <button (click)="filterByGroup()">All</button>
+    @for (g of bloodGroups; track g) {
+      <button (click)="filterByGroup(g)">{{ g }}</button>
+    }
+  </div>
+
+  <div class="search-bar">
+    <input type="text" placeholder="🔍 Search by name or city..." [(ngModel)]="searchTerm" (input)="applySearch()" />
+  </div>
+
+  @if (message) {
+    <div class="message">{{ message }}</div>
+  }
+
+  @if (isLoading) {
+    <div class="loading">Loading donors...</div>
+  }
+
+  @if (filteredDonors.length) {
+    <table class="donor-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Blood Group</th>
+          <th>City</th>
+          <th>Contact</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (d of filteredDonors; track d.id) {
+          <tr>
+            <td>{{ d.name }}</td>
+            <td>{{ d.bloodGroup }}</td>
+            <td>{{ d.city }}</td>
+            <td>{{ d.contactNo }}</td>
+            <td><button (click)="deleteDonor(d.id)">Delete</button></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else if (!isLoading) {
+    <div class="no-donors">No donors found.</div>
+  }
+</div>

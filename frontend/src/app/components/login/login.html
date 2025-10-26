@@ -1,0 +1,103 @@
+<div class="auth-wrapper">
+  <div class="form-container">
+    
+    <!-- 🏥 Branding -->
+    <div class="logo-container">
+      <img src="hos.jpg" alt="Hospital Logo" class="logo" />
+      <h2 class="title">Welcome to <span>MediLink AI</span> Hospital</h2>
+      <p class="subtitle">Smart Healthcare Management System</p>
+    </div>
+
+    <!-- 🔄 Tabs -->
+    <div class="tab-buttons">
+      <button [class.active]="showLogin" (click)="showLogin = true">Login</button>
+      <button [class.active]="!showLogin" (click)="showLogin = false">Register</button>
+    </div>
+
+    <!-- 🔐 LOGIN FORM -->
+    @if (showLogin) {
+    <form (ngSubmit)="login()" class="form-box fade-in">
+      <div class="input-group">
+        <input type="email" [(ngModel)]="loginEmail" name="loginEmail" required autocomplete="off" />
+        <label>Email</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" [(ngModel)]="loginPassword" name="loginPassword" required />
+        <label>Password</label>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="isLoading">
+        @if (isLoading) {
+          <span class="spinner"></span> Logging in...
+        } @else {
+          Login
+        }
+      </button>
+
+      <a routerLink="/forgot-password" class="forgot-link">Forgot Password?</a>
+    </form>
+    }
+
+    <!-- 🩺 REGISTER FORM -->
+    @if (!showLogin) {
+    <form (ngSubmit)="register()" class="form-box fade-in">
+      <div class="input-group">
+        <input type="text" [(ngModel)]="registerName" name="registerName" required />
+        <label>Full Name</label>
+      </div>
+
+      <div class="input-group">
+        <input type="email" [(ngModel)]="registerEmail" name="registerEmail" required />
+        <label>Email</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" [(ngModel)]="registerPassword" name="registerPassword" required />
+        <label>Password</label>
+      </div>
+
+      <div class="input-group">
+        <select [(ngModel)]="registerRole" name="registerRole" required>
+          <option value="" disabled selected>Select Role</option>
+          <option value="DOCTOR">Doctor</option>
+          <option value="PATIENT">Patient</option>
+        </select>
+        <label>Role</label>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="isLoading">
+        @if (isLoading) {
+          <span class="spinner"></span> Registering...
+        } @else {
+          Register
+        }
+      </button>
+    </form>
+    }
+  </div>
+  </div>
+<!-- ✅ Footer Section -->
+<footer class="login-footer">
+  <div class="footer-container">
+    <div class="footer-info">
+      <h3>🏥 MediLink Hospital</h3>
+      <p>Providing quality healthcare with compassion and excellence.</p>
+    </div>
+
+    <div class="footer-contact">
+      <h4>📍 Contact Us</h4>
+      <p>123 Health Avenue, Sector 10, New Delhi, India</p>
+      <p>
+        📧 <a href="mailto:contact&#64;medilinkhospital.com">contact&#64;medilinkhospital.com</a>
+      </p>
+      <p>
+        📞 <a href="tel:+911234567890">+91 12345 67890</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 MediLink Hospital | All Rights Reserved</p>
+  </div>
+</footer>
