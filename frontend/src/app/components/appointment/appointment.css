@@ -1,127 +1,422 @@
+/* 🌐 Global Page Layout */
 .container {
-  max-width: 600px;
-  margin: auto;
-  padding: 20px;
-  font-family: Arial, sans-serif;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 30px;
+  font-family: "Poppins", sans-serif;
+  background: #f8fafc;
+  min-height: 100vh;
+  animation: fadeIn 0.7s ease-in-out;
 }
 
+/* ✨ Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
+/* 🩺 Title Styling */
 h2 {
   text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.5px;
+  margin-bottom: 30px;
+  animation: slideDown 0.6s ease-in-out;
 }
 
 .highlight {
-  color: purple;
+  color: #2563eb;
 }
 
-.card, .existing {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 20px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+@keyframes slideDown {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
+/* 📦 Card Wrapper */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 25px 30px;
+  margin-bottom: 25px;
+  transition: all 0.3s ease;
+  animation: fadeUp 0.8s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card h3 {
+  font-size: 20px;
+  color: #1e3a8a;
+  font-weight: 600;
+  border-left: 5px solid #2563eb;
+  padding-left: 10px;
+  margin-bottom: 20px;
+}
+
+/* 🧾 Form Layout */
 .form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
 }
 
-select, input {
-  padding: 8px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
+select,
+input[type="date"],
+input[type="time"] {
+  width: 230px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  background-color: #f9fafb;
+  transition: all 0.3s ease;
 }
+
+select:focus,
+input:focus {
+  border-color: #2563eb;
+  background-color: #ffffff;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+  transform: scale(1.03);
+}
+
+/* 💙 Book/Update Button */
 .appoint-btn {
-  
-  background-color: purple;
-  color: white;
-  margin-top: 15px;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #ffffff;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
-  width: 200%;
-  padding: 10px;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  position: relative;
+  overflow: hidden;
 }
 
-.appoint-btn :hover {
-  background-color: #065f46;
+.appoint-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.4);
 }
+
+/* Ripple Animation */
+.appoint-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: width 0.5s ease, height 0.5s ease, opacity 0.5s ease;
+}
+
+.appoint-btn:active::after {
+  width: 220px;
+  height: 220px;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* ❌ Cancel Button */
 .cancel-btn {
-  background-color: rgb(173, 8, 8);
-  color: white;
+  background: #e5e7eb;
+  color: #1f2937;
   border: none;
-  font-weight: bold;
-  cursor:pointer;
-  width:30%;
- display: block;
- margin: 0 auto;
- 
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .cancel-btn:hover {
-  background-color: rgb(173, 8, 8);
-}
-.appointment-card {
-  border: 1px solid #e5e7eb;
-  padding: 12px;
-  border-radius: 8px;
-  margin-top: 10px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-}
-.search-box {
-  margin-bottom: 15px;
-  float:right;
+  background: #d1d5db;
+  transform: translateY(-2px);
 }
 
-input[type="text"] {
-  padding: 8px;
-  width: 250px;
-  font-size: 16px;
-}
-table {
+/* 📊 Table Styling */
+.appoint-table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
 }
 
-th, td {
-  text-align: left;
-  padding: 10px;
-   border: 1px solid #ccc;
+.appoint-table th {
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
 }
 
-th {
-  background-color: #f3f4f6;
-  font-weight: bold;
+.appoint-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #ffffff;
 }
-.edit-btn {
-  background-color: #3b82f6;
-  color: white;
+
+.appoint-table tr:nth-child(even) td {
+  background: #f9fafb;
+}
+
+.appoint-table tr:hover {
+  background: #eef2ff;
+  transition: background 0.3s ease;
+}
+
+/* 🟢 Status Labels */
+.status-pending {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.status-approved {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.status-declined {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* 👤 Created By Styles */
+.by-admin {
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+.by-patient {
+  color: #6b7280;
+}
+
+/* 🛠️ Action Buttons */
+.actions-cell button {
+  margin: 0 4px;
   border: none;
-  padding: 6px 12px;
-  border-radius: 4px;
-  margin-right: 5px;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
   cursor: pointer;
-  width:80%;
+  transition: all 0.25s ease;
+}
+
+.edit-btn {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
 }
 
 .edit-btn:hover {
-  background-color: #2563eb;
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+  transform: translateY(-2px);
 }
 
 .delete-btn {
-  background-color: #ef4444;
-  color: white;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 4px;
-  cursor: pointer;
-  width:80%;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
 }
 
 .delete-btn:hover {
-  background-color: #dc2626;
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  transform: translateY(-2px);
 }
+
+.approve-btn {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+}
+
+.approve-btn:hover {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.decline-btn {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.decline-btn:hover {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+}
+
+/* 🚫 No Records */
+.no-record {
+  text-align: center;
+  color: #9ca3af;
+  padding: 15px;
+  font-weight: 500;
+}
+
+/* 💬 Modal Overlay */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
+/* 🪟 Modal Box */
+.modal-content {
+  background: white;
+  padding: 25px 30px;
+  border-radius: 14px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  animation: popup 0.3s ease;
+}
+
+@keyframes popup {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-content h3 {
+  color: #1e3a8a;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.modal-content label {
+  display: block;
+  margin-top: 10px;
+  color: #374151;
+  font-weight: 500;
+}
+
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.modal-content input:focus,
+.modal-content select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 5px rgba(37, 99, 235, 0.4);
+}
+
+/* Modal Action Buttons */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 992px) {
+  .form-grid {
+    flex-direction: column;
+  }
+
+  select,
+  input {
+    width: 100%;
+  }
+
+  .appoint-btn,
+  .cancel-btn {
+    width: 100%;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  h2 {
+    font-size: 22px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .appoint-table {
+    font-size: 13px;
+  }
+
+  .actions-cell button {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+.complete-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.complete-btn:hover {
+  background-color: #218838;
+}
+

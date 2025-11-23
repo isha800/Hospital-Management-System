@@ -1,6 +1,9 @@
 package com.Hospital.Management.System.controller;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,76 +22,123 @@ import com.Hospital.Management.System.service.AuthService;
 @RequestMapping("/api/auth")
 @CrossOrigin(origins = "http://localhost:4200")
 public class AuthController {
-	   @Autowired
-	    private AuthService authService;
 
-	    /**
-	     * ✅ Register new user — prevents unauthorized admin creation
-	     */
-	    @PostMapping("/register")
-	    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
-	        try {
-	            if (authService.emailExists(request.getEmail())) {
-	                return ResponseEntity.status(HttpStatus.CONFLICT)
-	                        .body(Map.of("message", "Email already exists"));
-	            }
+    @Autowired
+    private AuthService authService;
 
-	            // Prevent users from creating admin accounts
-	            if ("ADMIN".equalsIgnoreCase(request.getRole())) {
-	                return ResponseEntity.status(HttpStatus.FORBIDDEN)
-	                        .body(Map.of("message", "You cannot register as ADMIN"));
-	            }
+   
+    @PostMapping("/register")
+    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
+        try {
+            //  Check if user with the same email already exists
+            Optional<User> existingUserOpt = authService.findByEmail(request.getEmail());
 
-	            authService.register(request);
-	            return ResponseEntity.ok(Map.of("message", "User registered successfully"));
-	        } catch (Exception e) {
-	            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-	                    .body(Map.of("message", "Registration failed"));
-	        }
-	    }
+          
+            //  USER ALREADY EXISTS
+           
+            if (existingUserOpt.isPresent()) {
+                User existingUser = existingUserOpt.get();
 
-	    /**
-	     * ✅ Login (Admin-only)
-	     */
-	    @PostMapping("/login")
-	    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
-	        try {
-	            User user = authService.login(request);
+                //  Admin pre-added doctor/patient (password is NULL)
+                if (existingUser.getPassword() == null || existingUser.getPassword().isEmpty()) {
+                    existingUser.setPassword(authService.encodePassword(request.getPassword()));
+                    existingUser.setName(request.getName());
+                    existingUser.setRole(request.getRole().toUpperCase());
+                    authService.save(existingUser);
 
-	            // Allow Admin, Doctor, and Patient to log in
-	            if (!"ADMIN".equalsIgnoreCase(user.getRole()) &&
-	                !"DOCTOR".equalsIgnoreCase(user.getRole()) &&
-	                !"PATIENT".equalsIgnoreCase(user.getRole())) {
+                    return ResponseEntity.ok(Map.of(
+                            "message", existingUser.getRole().toUpperCase() + " registered successfully (existing user)"
+                    ));
+                }
 
-	                return ResponseEntity.status(HttpStatus.FORBIDDEN)
-	                        .body(Map.of("message", "Unauthorized role: " + user.getRole()));
-	            }
+                // User already registered (password exists)
+                return ResponseEntity.status(HttpStatus.CONFLICT)
+                        .body(Map.of("message", "Email already registered"));
+            }
+            //  NEW REGISTRATION (Admin / Doctor / Patient)
+            String role = request.getRole().toUpperCase();
 
-	            // ✅ Generate proper token or dummy for now
-	            Map<String, Object> response = new HashMap<>();
-	            response.put("token", "dummy-token-123"); // replace with JWT later
-	            response.put("email", user.getEmail());
-	            response.put("name", user.getName());
-	            response.put("role", user.getRole());
+            //  Allow ADMIN, DOCTOR, and PATIENT registration
+            if (!List.of("ADMIN", "DOCTOR", "PATIENT").contains(role)) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("message", "Invalid role. Only ADMIN, DOCTOR, or PATIENT can register."));
+            }
 
-	            return ResponseEntity.ok(response);
+            //  Proceed with registration (auto password encoding inside service)
+            authService.register(request);
 
-	        } catch (RuntimeException e) {
-	            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-	                    .body(Map.of("message", e.getMessage()));
-	        }
-	    }
-	    /**
-	     * ✅ Forgot Password — sends reset link email
-	     */
-	    @PostMapping("/forgot-password")
-	    public ResponseEntity<?> forgotPassword(@RequestBody ForgotPasswordRequest request) {
-	        try {
-	            authService.forgotPassword(request);
-	            return ResponseEntity.ok(Map.of("message", "Reset link sent to email"));
-	        } catch (RuntimeException e) {
-	            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-	                    .body(Map.of("message", e.getMessage()));
-	        }
-	    }
-	}
+            return ResponseEntity.ok(Map.of("message", role + " registered successfully."));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("message", "Registration failed: " + e.getMessage()));
+        }
+    }
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+        try {
+            User user = authService.login(request);
+
+            // Allow only valid roles
+            String role = user.getRole().toUpperCase();
+            if (!List.of("ADMIN", "DOCTOR", "PATIENT").contains(role)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(Map.of("message", "Unauthorized role: " + user.getRole()));
+            }
+
+            // Prepare response (replace dummy token with JWT later)
+            Map<String, Object> response = new HashMap<>();
+            response.put("token", "dummy-token-123");
+            response.put("email", user.getEmail());
+            response.put("name", user.getName());
+            response.put("role", user.getRole());
+
+            return ResponseEntity.ok(response);
+
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", e.getMessage()));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("message", "Login failed: " + e.getMessage()));
+        }
+    }
+    @PostMapping("/forgot-password")
+    public ResponseEntity<?> forgotPassword(@RequestBody ForgotPasswordRequest request) {
+        try {
+            authService.forgotPassword(request);
+            return ResponseEntity.ok(Map.of("message", "Reset link sent to email"));
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("message", e.getMessage()));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("message", "Error sending reset link: " + e.getMessage()));
+        }
+    }
+    @PostMapping("/encode")
+    public ResponseEntity<?> encodePassword(@RequestBody Map<String, String> request) {
+        try {
+            String rawPassword = request.get("password");
+
+            if (rawPassword == null || rawPassword.isEmpty()) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("message", "Password is required."));
+            }
+
+            String encoded = authService.encodePassword(rawPassword);
+
+            return ResponseEntity.ok(Map.of(
+                    "raw", rawPassword,
+                    "encoded", encoded
+            ));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("message", "Error encoding password: " + e.getMessage()));
+        }
+    }
+}

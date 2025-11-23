@@ -12,7 +12,7 @@ export class DonorService {
   constructor(private http: HttpClient) {}
 
   /**
-   * ✅ Create new donor
+   *  Create new donor
    */
   createDonor(donor: Donor): Observable<Donor> {
     return this.http.post<Donor>(this.baseUrl, donor).pipe(
@@ -21,7 +21,7 @@ export class DonorService {
   }
 
   /**
-   * ✅ Get all donors (or by group if specified)
+   *  Get all donors (or by group if specified)
    */
   getDonors(group?: string): Observable<Donor[]> {
     let params = new HttpParams();
@@ -33,7 +33,7 @@ export class DonorService {
   }
 
   /**
-   * ✅ Delete donor by ID
+   * Delete donor by ID
    */
   deleteDonor(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`).pipe(
@@ -42,7 +42,7 @@ export class DonorService {
   }
 
   /**
-   * ✅ Search donors by name or city (frontend filter alternative)
+   *  Search donors by name or city (frontend filter alternative)
    *    - This method can be used later if backend supports search.
    */
   searchDonors(query: string): Observable<Donor[]> {
@@ -54,11 +54,11 @@ export class DonorService {
 
   
   /**
-   * ⚠️ Centralized error handling
+   *  Centralized error handling
    */
   private handleError<T>(operation = 'operation', result?: T) {
     return (error: any): Observable<T> => {
-      console.error(`❌ ${operation} failed:`, error);
+      console.error(` ${operation} failed:`, error);
       return throwError(() => new Error(error.message || 'Server error'));
     };
   }

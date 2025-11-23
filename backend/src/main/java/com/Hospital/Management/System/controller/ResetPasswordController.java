@@ -20,10 +20,7 @@ public class ResetPasswordController {
 	    @Autowired
 	    private PasswordEncoder passwordEncoder;
 
-	    /**
-	     * ✅ Reset Password API
-	     * Receives token + new password, validates token, and updates password
-	     */
+	    
 	    @PostMapping("/reset-password")
 	    public ResponseEntity<?> resetPassword(@RequestBody ResetPasswordRequest request) {
 	        User user = userRepository.findByResetToken(request.getToken())

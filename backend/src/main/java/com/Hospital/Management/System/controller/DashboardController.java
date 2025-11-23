@@ -1,7 +1,6 @@
 package com.Hospital.Management.System.controller;
 import java.time.LocalDate;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -97,47 +96,10 @@ public class DashboardController {
 	    @GetMapping("/notifications")
 	    public List<Notification> getLatestNotifications() {
 	        if (notificationRepo != null) {
-	            return notificationRepo.findTop5ByTargetRoleOrderByDateDesc("ADMIN");
+	            return notificationRepo.findTop5ByTargetRoleOrderByCreatedAtDesc("ADMIN");
 	        }
 	        return List.of();
 	    }
-	    @GetMapping("/analytics")
-	    public Map<String, Object> getAnalyticsData() {
-	        Map<String, Object> analytics = new HashMap<>();
-
-	        // --- Doctors vs Patients ---
-	        long doctorCount = doctorRepo.count();
-	        long patientCount = patientRepo.count();
-	        Map<String, Long> userDistribution = new HashMap<>();
-	        userDistribution.put("doctors", doctorCount);
-	        userDistribution.put("patients", patientCount);
-	        analytics.put("userDistribution", userDistribution);
-
-	        // --- Appointments per Day ---
-	        LocalDate today = LocalDate.now();
-	        LocalDate weekAgo = today.minusDays(6);
-
-	        List<Appointment> lastWeekAppointments = appointmentRepo.findByDateBetween(weekAgo, today);
-
-	        Map<String, Long> appointmentCountByDay = new LinkedHashMap<>();
-	        for (LocalDate date = weekAgo; !date.isAfter(today); date = date.plusDays(1)) {
-	            final LocalDate currentDate = date; // ✅ make effectively final
-	            long count = lastWeekAppointments.stream()
-	                    .filter(appt -> appt.getDate().equals(currentDate))
-	                    .count();
-	            appointmentCountByDay.put(date.getDayOfWeek().toString(), count);
-	        }
-	        analytics.put("appointmentsPerDay", appointmentCountByDay);
-
-	        // --- Total Counts ---
-	        Map<String, Long> totals = new HashMap<>();
-	        totals.put("doctors", doctorCount);
-	        totals.put("patients", patientCount);
-	        totals.put("appointments", appointmentRepo.count());
-	        totals.put("donors", donorRepo != null ? donorRepo.count() : 0L);
-	        analytics.put("totals", totals);
-
-	        return analytics;
-	    }
+	    
 	}
 

@@ -36,12 +36,12 @@ export class ResetPassword {
 
     this.authService.resetPassword(this.token, this.newPassword).subscribe({
       next: () => {
-        this.message = '✅ Password reset successful!';
+        this.message = 'Password reset successful!';
         setTimeout(() => this.router.navigate(['/login']), 1500);
       },
       error: (err) => {
         this.errorMessage =
-          err.error?.message || '⚠️ Invalid or expired token.';
+          err.error?.message || ' Invalid or expired token.';
       },
     });
   }

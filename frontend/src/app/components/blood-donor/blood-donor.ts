@@ -65,13 +65,13 @@ export class BloodDonor implements OnInit {
     const donor: Donor = this.donorForm.value;
     this.donorService.createDonor(donor).subscribe({
       next: () => {
-        this.message = '✅ Donor added successfully';
+        this.message = 'Donor added successfully';
         this.donorForm.reset();
         this.loadDonors();
       },
       error: err => {
         console.error(err);
-        this.message = '❌ Failed to add donor';
+        this.message = ' Failed to add donor';
         this.isLoading = false;
       }
     });
@@ -93,12 +93,12 @@ export class BloodDonor implements OnInit {
     if (!confirm('Delete this donor?')) return;
     this.donorService.deleteDonor(id).subscribe({
       next: () => {
-        this.message = '🗑️ Donor deleted';
+        this.message = ' Donor deleted';
         this.loadDonors();
       },
       error: err => {
         console.error(err);
-        this.message = '❌ Failed to delete donor';
+        this.message = ' Failed to delete donor';
       }
     });
   }

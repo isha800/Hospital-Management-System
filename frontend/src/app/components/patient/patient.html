@@ -1,8 +1,8 @@
 <div class="container">
   <h2><span class="highlight">Patients</span> Management</h2>
-
   <div class="form-container">
     <form (ngSubmit)="addOrUpdatePatient()" #patientForm="ngForm">
+
       <input
         [(ngModel)]="newPatient.name"
         placeholder="Patient's Name"
@@ -27,8 +27,17 @@
         required
       />
 
+      <!--  NEW EMAIL FIELD -->
       <input
-        [(ngModel)]="newPatient.phone"
+        [(ngModel)]="newPatient.email"
+        placeholder="Email"
+        name="email"
+        type="email"
+        required
+      />
+
+      <input
+        [(ngModel)]="newPatient.contact"
         placeholder="Contact"
         name="contact"
         pattern="^[0-9]{10}$"
@@ -36,15 +45,10 @@
         required
       />
 
-      <button
-        type="submit"
-        class="add"
-        [disabled]="patientForm.invalid"
-      >
+      <button type="submit" class="add" [disabled]="patientForm.invalid">
         {{ isEditMode ? 'Update' : 'Add' }} Patient
       </button>
     </form>
-
     <br /><br />
 
     <table>
@@ -53,6 +57,7 @@
           <th>Patient Name</th>
           <th>Age</th>
           <th>Gender</th>
+          <th>Email</th>
           <th>Contact</th>
           <th>Action</th>
         </tr>
@@ -61,7 +66,7 @@
       <tbody>
         @if (patients.length === 0) {
           <tr>
-            <td colspan="5" style="color:red; text-align:center;">
+            <td colspan="6" style="color:red; text-align:center;">
               <b>No records found.</b>
             </td>
           </tr>
@@ -71,7 +76,8 @@
               <td>{{ patient.name }}</td>
               <td>{{ patient.age }}</td>
               <td>{{ patient.gender }}</td>
-              <td>{{ patient.phone }}</td>
+              <td>{{ patient.email }}</td>
+              <td>{{ patient.contact }}</td>
               <td>
                 <button class="delete-btn" (click)="deletePatient(patient)">
                   Delete

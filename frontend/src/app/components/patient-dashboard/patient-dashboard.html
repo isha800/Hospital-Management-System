@@ -1,82 +1,142 @@
-<div class="dashboard-wrapper">
-  @if (!isLoading) {
-    <header class="header">
-      <div>
-        <h2>👋 Welcome, {{ user.name || 'Patient' }}</h2>
-        <p class="subtitle">Here’s your quick health overview</p>
-      </div>
-      <button class="logout-btn" (click)="logout()">Logout</button>
-    </header>
+<div class="dashboard-container">
 
-    <section class="cards-container">
-      <!-- 🗓️ Next Appointment -->
-      <div class="card next-appointment">
-        <div class="icon">🗓️</div>
-        <div class="info">
-          <h4>Next Appointment</h4>
-          @if (data.nextAppointment) {
-            <p><b>{{ data.nextAppointment.doctorName }}</b></p>
-            <p>{{ data.nextAppointment.date | date:'mediumDate' }} - {{ data.nextAppointment.time }}</p>
-          } @else {
-            <p class="empty">No upcoming appointment</p>
-          }
-        </div>
-      </div>
-
-      <!-- 📋 Total Appointments -->
-      <div class="card total-appointments">
-        <div class="icon">📋</div>
-        <div class="info">
-          <h4>Total Appointments</h4>
-          <h1>{{ data.totalAppointments }}</h1>
-        </div>
-      </div>
-
-      <!-- 👨‍⚕️ Assigned Doctor -->
-      <div class="card doctor">
-        <div class="icon">👨‍⚕️</div>
-        <div class="info">
-          <h4>Assigned Doctor</h4>
-          @if (data.assignedDoctor) {
-            <p><b>{{ data.assignedDoctor.name }}</b></p>
-            <p>{{ data.assignedDoctor.specialization }}</p>
-          } @else {
-            <p class="empty">Not assigned yet</p>
-          }
-        </div>
-      </div>
-
-      <!-- 🔔 Notifications -->
-      <div class="card notifications">
-        <div class="icon">🔔</div>
-        <div class="info">
-          <h4>Latest Notifications</h4>
-          @if (data.notifications.length > 0) {
-            <ul>
-              @for (n of data.notifications; track $index) {
-                <li>{{ n.message }}</li>
-              }
-            </ul>
-          } @else {
-            <p class="empty">No notifications yet</p>
-          }
-        </div>
-      </div>
-
-      <!-- 🤖 AI Health Assistant -->
-      <div class="card ai-assistant" >
-        <div class="icon ai">🤖</div>
-        <div class="info">
-          <h4>AI Health Assistant</h4>
-          <p>Check symptoms, get advice, and find the right doctor with AI.</p>
-          <button class="ai-btn" routerLink="/AI-powered">Launch AI Assistant</button>
-        </div>
-      </div>
-    </section>
-  } @else {
-    <div class="loading">
-      <div class="spinner"></div>
-      <p>Loading dashboard...</p>
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <div>
+      <h2>👋 Welcome, {{ user.name || 'Patient'}}</h2>
+      <p>Here’s your personalized hospital dashboard</p>
     </div>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+
+  <!-- ===== SUMMARY CARDS ===== -->
+  <div class="summary-cards">
+    <!--  Next Appointment -->
+    <div class="card next">
+      <i class="fa-solid fa-calendar-day icon"></i>
+      <h4>Next Appointment</h4>
+      @if (data.nextAppointment == null) {
+        <p>No upcoming appointment</p>
+      } @else {
+        <p>
+          {{ data.nextAppointment.date }} at {{ data.nextAppointment.time }}<br />
+          with {{ data.nextAppointment.doctorName }}
+        </p>
+      }
+    </div>
+
+    <!-- Total Appointments -->
+    <div class="card total">
+      <i class="fa-solid fa-clipboard-list icon"></i>
+      <h4>Total Appointments</h4>
+      <p>{{ data.totalAppointments }}</p>
+    </div>
+
+    <!-- Assigned Doctor -->
+    <div class="card doctor">
+      <i class="fa-solid fa-user-doctor icon"></i>
+      <h4>Assigned Doctor</h4>
+      @if (data.assignedDoctor == null) {
+        <p>Not assigned yet</p>
+      } @else {
+        <p>
+           {{ data.assignedDoctor.name }}<br />
+          <small>{{ data.assignedDoctor.specialization }}</small>
+        </p>
+      }
+    </div>
+
+    <!--  Notifications -->
+    <div class="card notifications">
+      <i class="fa-solid fa-bell icon"></i>
+      <h4>Notifications</h4>
+      <div class="notif-list">
+        @if (data.notifications.length === 0) {
+          <p>No new notifications</p>
+        } @else {
+          @for (note of data.notifications; track note.id) {
+            <div
+              class="notif-item"
+              [class.unread]="!note.readFlag"
+              (click)="markNotificationAsRead(note)"
+            >
+              <p>{{ note.message }}</p>
+              <span class="time">{{ note.createdAt | date:'short' }}</span>
+            </div>
+          }
+          <button class="clear-btn" (click)="clearAllNotifications()">
+            Clear All
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOK NEW APPOINTMENT FORM  -->
+  <div class="appointment-form">
+    <h3>Book a New Appointment</h3>
+
+    <form (submit)="bookAppointment()" #appointmentForm="ngForm">
+
+      <!-- Doctor Selection Dropdown -->
+      <div class="form-row">
+  <label for="doctor">Select Doctor</label>
+ <select
+  id="doctor"
+  name="doctorEmail"
+  [(ngModel)]="appointment.doctorEmail"
+  required
+>
+  <option [ngValue]="null" disabled selected>Select a doctor</option>
+  @for (doc of doctors; track doc.id) {
+    <option [value]="doc.email">{{ doc.name }}</option>
   }
+</select>
+</div>
+
+      <!-- Appointment Date -->
+      <div class="form-row">
+        <label>Appointment Date</label>
+        <input
+          type="date"
+          [(ngModel)]="appointment.date"
+          name="date"
+          required
+        />
+      </div>
+
+      <!-- Appointment Time -->
+      <div class="form-row">
+        <label>Appointment Time</label>
+        <input
+          type="time"
+          [(ngModel)]="appointment.time"
+          name="time"
+          required
+        />
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-row">
+        <button type="submit" [disabled]="!appointmentForm.valid">
+          Book Appointment
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!--  AI HEALTH ASSISTANT CARD -->
+  <div class="ai-card">
+    <div class="ai-content">
+      <img src="bot.webp" alt="AI Bot" class="ai-icon" />
+      <div>
+        <h4>AI Health Assistant</h4>
+        <p>
+          Check symptoms, get instant advice, and connect with the right doctor
+          using AI.
+        </p>
+        <a class="ai-btn" href="AI-powered">Launch AI Assistant</a>
+      </div>
+    </div>
+  </div>
 </div>

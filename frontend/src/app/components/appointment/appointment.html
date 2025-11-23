@@ -1,29 +1,48 @@
- <div class="container">
+<div class="container">
   <h2><span class="highlight">Appointments</span> Management</h2>
- <div class="card">
- <h3>Book New Appointment</h3>
+
+  <!--  Update Appointment Form -->
+  <div class="card">
+    <h3>{{ editingAppointment ? 'Update Appointment' : 'Book New Appointment' }}</h3>
+
     <div class="form-grid">
-       <select [(ngModel)]="selectedPatient" required>
-    <option disabled selected>Select Patient</option>
-    <option *ngFor="let p of patients" [value]="p">{{ p }}</option>
-  </select>
+      <!-- Patient Dropdown -->
+      <select [(ngModel)]="selectedPatient" name="selectedPatient" required>
+        <option disabled selected>Select Patient</option>
+        @for (p of patients; track p) {
+          <option [ngValue]="p">{{ p.name || p }}</option>
+        }
+      </select>
 
-  <select [(ngModel)]="selectedDoctor" required>
-    <option disabled selected>Select Doctor</option>
-    <option *ngFor="let d of doctors" [value]="d">{{ d }}</option>
-  </select>
-      <input type="date" [(ngModel)]="selectedDate"  required />
-      <input type="time" [(ngModel)]="selectedTime" required />
-    <button (click)="bookAppointment()" class="appoint-btn">
-      {{ editingAppointment ? 'Update Appointment' : 'Book Appointment' }}
-    </button><br>
+      <!-- Doctor Dropdown -->
+      <select [(ngModel)]="selectedDoctor" name="selectedDoctor" required>
+        <option disabled selected>Select Doctor</option>
+        @for (d of doctors; track d) {
+          <option [ngValue]="d">{{ d.name || d }}</option>
+        }
+      </select>
 
-    <button *ngIf="editingAppointment" class="cancel-btn" (click)="clearForm()">
-      Cancel Edit
-    </button></div>
-     <br><br>
+      <!-- Date & Time -->
+      <input type="date" [(ngModel)]="selectedDate" name="selectedDate" required />
+      <input type="time" [(ngModel)]="selectedTime" name="selectedTime" required />
 
-    <h3>Appointments Table</h3>
+      <!-- Submit / Update Button -->
+      <button type="button" (click)="bookAppointment()" class="appoint-btn">
+        {{ editingAppointment ? 'Update Appointment' : 'Book Appointment' }}
+      </button>
+
+      @if (editingAppointment) {
+        <button type="button" class="cancel-btn" (click)="clearForm()">Cancel Edit</button>
+      }
+    </div>
+  </div>
+
+  <br />
+
+  <!-- Appointments Table -->
+  <div class="card">
+    <h3>Appointments Overview</h3>
+
     <table class="appoint-table">
       <thead>
         <tr>
@@ -31,27 +50,114 @@
           <th>Doctor Name</th>
           <th>Date</th>
           <th>Time</th>
-          <th>Action</th>
+          <th>Status</th>
+          <th>Created By</th>
+          <th>Actions</th>
         </tr>
       </thead>
+
       <tbody>
-      <tr *ngIf="appointments.length === 0">
-      <td colspan="5" style="color:red ; text-align:center;"><b>No records found.</b></td>
-    </tr>
-        <tr  *ngFor="let app of appointments">
-          <td>{{ app.patientName }}</td>
-          <td>{{ app.doctorName }}</td>
-          <td>{{ app.date }}</td>
-          <td>{{ app.time }}</td>
-        <td><button class="delete-btn" (click)="deleteAppointment(app)">Delete</button>&nbsp;&nbsp;&nbsp;&nbsp;
-          <button class="edit-btn"(click)="editAppointment(app)">Edit</button>
-        </td>
-        </tr>
+        @if (appointments.length === 0) {
+          <tr>
+            <td colspan="7" class="no-record">No records found.</td>
+          </tr>
+        }
+
+        @for (app of appointments; track app.id) {
+          <tr>
+            <td>{{ app.patientName || '—' }}</td>
+            <td>{{ app.doctorName || '—' }}</td>
+            <td>{{ app.date | date: 'mediumDate' }}</td>
+            <td>{{ app.time || '—' }}</td>
+
+            <td>
+              <span
+                [ngClass]="{
+                  'status-pending': app.status === 'PENDING',
+                  'status-approved': app.status === 'APPROVED',
+                  'status-declined': app.status === 'DECLINED'
+                }"
+              >
+                {{ app.status }}
+              </span>
+            </td>
+
+            <td>
+              <span
+                [ngClass]="{
+                  'by-admin': app.createdBy === 'ADMIN',
+                  'by-patient': app.createdBy === 'PATIENT'
+                }"
+              >
+                {{ app.createdBy || '—' }}
+              </span>
+            </td>
+
+           <td class="actions-cell">
+  <!-- Show only for patient-created and pending -->
+  @if (app.createdBy === 'PATIENT' && app.status === 'PENDING') {
+    <button type="button" class="approve-btn" (click)="openApproveModal(app)">
+      Approve
+    </button>
+    <button type="button" class="decline-btn" (click)="declineAppointment(app)">
+      Decline
+    </button>
+  }
+
+  <!-- Show edit only for admin-created -->
+  @if (app.createdBy === 'ADMIN') {
+    <button type="button" class="edit-btn" (click)="editAppointment(app)">
+      Edit
+    </button>
+  }
+
+  <!--  Mark Completed button for approved appointments -->
+  @if (app.status === 'APPROVED' && app.id) {
+    <button type="button" class="complete-btn" (click)="markCompleted(app.id)">
+      Mark Completed
+    </button>
+  }
+
+  <!-- Always allow delete -->
+  <button type="button" class="delete-btn" (click)="deleteAppointment(app)">
+    Delete
+  </button>
+</td>
+          </tr>
+        }
       </tbody>
     </table>
-    <ng-template #noData>
-  <p>No upcoming appointments found.</p>
-</ng-template>
   </div>
 
+  <!--  Approve Modal -->
+  @if (showApproveModal) {
+    <div class="modal">
+      <div class="modal-content">
+        <h3>Approve Appointment</h3>
 
+        <label>Date:</label>
+        <input type="date" [(ngModel)]="approveDate" name="approveDate" />
+
+        <label>Time:</label>
+        <input type="time" [(ngModel)]="approveTime" name="approveTime" />
+
+    <label>Assign Doctor:</label>
+<select
+  [(ngModel)]="approveDoctor"
+  name="approveDoctor"
+  required
+>
+  <option [ngValue]="null" disabled selected>Select Doctor</option>
+
+  @for (d of doctors; track d) {
+    <option [ngValue]="d">{{ d.name || d }}</option>
+  }
+</select>
+        <div class="modal-actions">
+          <button type="button" class="approve-btn" (click)="confirmApproval()">Confirm</button>
+          <button type="button" class="cancel-btn" (click)="closeApproveModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

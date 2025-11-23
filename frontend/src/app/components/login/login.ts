@@ -14,69 +14,75 @@ import { HttpClient } from '@angular/common/http';
    encapsulation: ViewEncapsulation.None 
 })
 export class Login {
-  // ========= UI STATES =========
+  
   showLogin = true;
   isLoading = false;
   errorMessage = '';
 
-  // ========= LOGIN FORM =========
+ 
   loginEmail = '';
   loginPassword = '';
 
-  // ========= REGISTER FORM =========
+ 
   registerName = '';
   registerEmail = '';
   registerPassword = '';
-  registerRole = ''; // Role dropdown (Doctor / Patient)
+  registerRole = '';
 
   constructor(private authService: AuthService, private router: Router) {}
 
-  /** 🔐 LOGIN */
-  login(): void {
-    if (!this.loginEmail || !this.loginPassword) {
-      this.errorMessage = 'Please enter both email and password.';
-      return;
-    }
-
-    this.isLoading = true;
-    this.errorMessage = '';
-
-    const credentials = {
-      email: this.loginEmail.trim(),
-      password: this.loginPassword.trim(),
-    };
-
-    this.authService.login(credentials).subscribe({
-      next: (res: any) => {
-        this.isLoading = false;
-
-        // ✅ Extract data safely (backend can return flat or nested)
-        const user = this.authService.getLoggedInUser();
-
-        alert(`Welcome back, ${user?.name || res.name || 'User'}!`);
-
-        const role = (user?.role || res.role || '').toUpperCase();
-
-        // ✅ Role-based routing
-        if (role === 'ADMIN') {
-          this.router.navigate(['/dashboard']);
-        } else if (role === 'DOCTOR') {
-          this.router.navigate(['/doctor-dashboard']);
-        } else if (role === 'PATIENT') {
-          this.router.navigate(['/patient-dashboard']);
-        } else {
-          this.router.navigate(['/dashboard']);
-        }
-      },
-      error: (err) => {
-        this.isLoading = false;
-        this.errorMessage = err.message || 'Login failed. Please try again.';
-        alert(this.errorMessage);
-      },
-    });
+ 
+ login(): void {
+  if (!this.loginEmail || !this.loginPassword) {
+    this.errorMessage = 'Please enter both email and password.';
+    return;
   }
 
-  /** 🆕 REGISTER (Doctor / Patient Only) */
+  this.isLoading = true;
+  this.errorMessage = '';
+
+  const credentials = {
+    email: this.loginEmail.trim(),
+    password: this.loginPassword.trim(),
+  };
+
+  this.authService.login(credentials).subscribe({
+    next: (res: any) => {
+       console.log('Login response:', res);
+      this.isLoading = false;
+
+      //  Extract data safely
+      const user = this.authService.getLoggedInUser() || res;
+
+      // Save doctor details in localStorage
+      if (user.role && user.role.toUpperCase() === 'DOCTOR') {
+        localStorage.setItem('doctorDetails', JSON.stringify(user));
+      }
+
+      alert(`Welcome back, ${user?.name || 'User'}!`);
+
+      const role = (user?.role || '').toUpperCase();
+
+      //  Role-based routing
+      if (role === 'ADMIN') {
+        this.router.navigate(['/dashboard']);
+      } else if (role === 'DOCTOR') {
+        this.router.navigate(['/doctor-dashboard']);
+      } else if (role === 'PATIENT') {
+        this.router.navigate(['/patient-dashboard']);
+      } else {
+        this.router.navigate(['/dashboard']);
+      }
+    },
+    error: (err) => {
+      this.isLoading = false;
+      this.errorMessage = err.message || 'Login failed. Please try again.';
+      alert(this.errorMessage);
+    },
+  });
+}
+
+  /**  REGISTER (Doctor / Patient Only) */
   register(): void {
     if (!this.registerName || !this.registerEmail || !this.registerPassword || !this.registerRole) {
       this.errorMessage = 'Please fill all fields.';
@@ -84,7 +90,7 @@ export class Login {
     }
 
     if (this.registerRole.toUpperCase() === 'ADMIN') {
-      alert('🚫 Admin cannot self-register.');
+      alert(' Admin cannot self-register.');
       return;
     }
 
@@ -101,7 +107,7 @@ export class Login {
     this.authService.register(newUser).subscribe({
       next: () => {
         this.isLoading = false;
-        alert('🎉 Registration successful! Please log in now.');
+        alert(' Registration successful! Please log in now.');
         this.showLogin = true;
         this.clearFields();
       },
@@ -113,7 +119,7 @@ export class Login {
     });
   }
 
-  /** 🔄 CLEAR FORM FIELDS */
+  /**  CLEAR FORM FIELDS */
   clearFields(): void {
     this.registerName = '';
     this.registerEmail = '';
@@ -123,10 +129,16 @@ export class Login {
     this.loginPassword = '';
   }
 
-  /** 🔁 TOGGLE BETWEEN LOGIN / REGISTER */
+  /**  TOGGLE BETWEEN LOGIN / REGISTER */
   toggleForm(): void {
     this.showLogin = !this.showLogin;
     this.errorMessage = '';
     this.clearFields();
   }
+  
+ showPassword: boolean = false;
+
+togglePasswordVisibility() {
+  this.showPassword = !this.showPassword;
+}
 }

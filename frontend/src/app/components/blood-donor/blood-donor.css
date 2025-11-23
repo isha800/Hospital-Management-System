@@ -9,7 +9,7 @@
   transition: all 0.3s ease-in-out;
 }
 
-/* 🌟 Header + Dark Mode Toggle */
+/*  Header + Dark Mode Toggle */
 .top-bar {
   display: flex;
   justify-content: center;  
@@ -40,7 +40,7 @@
   background: linear-gradient(135deg, #b71c1c, #d32f2f);
 }
 
-/* 🩸 Form Styling */
+/*  Form Styling */
 .donor-form {
   display: flex;
   flex-wrap: wrap;
@@ -80,7 +80,7 @@
   transform: scale(1.05);
 }
 
-/* 🔍 Search + Filters */
+/* Search + Filters */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -130,7 +130,7 @@
   outline: none;
 }
 
-/* 🩸 Donor Table */
+/*  Donor Table */
 .donor-table {
   width: 100%;
   border-collapse: collapse;
@@ -191,7 +191,7 @@
   margin-top: 1rem;
 }
 
-/* 🌙 DARK MODE STYLES */
+/*  DARK MODE STYLES */
 :host ::ng-deep body.dark-mode {
   background-color: #0e0e0e;
   color: #e0e0e0;

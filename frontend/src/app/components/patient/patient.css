@@ -1,85 +1,275 @@
 .container {
-  max-width: 500px;
-  margin: 20px auto;
-  background: #fff;
-  padding: 25px;
-  border-radius: 10px;
-  box-shadow: 0 0 10px #ccc;
-  font-family: Arial, sans-serif;
+  max-width: 850px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  font-family: "Poppins", sans-serif;
+  animation: fadeIn 0.8s ease-in-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ✨ Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🩺 Title */
 h2 {
   text-align: center;
-  margin-bottom: 20px;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #1e293b;
+  letter-spacing: 0.5px;
+  animation: slideDown 0.6s ease-in-out;
 }
 
 .highlight {
-  color:  #10b981;
+  color: #2563eb;
 }
 
-.form-container {
+/* Title Animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🧾 Form Styling */
+.form-container form {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 15px;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  animation: fadeIn 1s ease;
 }
 
 .form-container input {
   flex: 1 1 48%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  outline: none;
+  background-color: #f9fafb;
+  transition: all 0.3s ease;
 }
 
-.add  {
+.form-container input:focus {
+  border-color: #2563eb;
+  background-color: #ffffff;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+  transform: scale(1.02);
+}
+
+/* 🩹 Add / Update Button */
+.add {
   width: 100%;
-  padding: 10px;
-  background-color: #047857; 
-  color: white;
+  padding: 12px;
+  background: linear-gradient(135deg, #10b981, #047857);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+  position: relative;
+  overflow: hidden;
 }
 
-.patient-card {
-  background-color: #f9f9f9;
-  padding: 15px;
-  border-radius: 6px;
-  margin-bottom: 10px;
-  box-shadow: 0 0 5px #ccc;
+/* Hover Glow + Ripple */
+.add:hover {
+  background: linear-gradient(135deg, #059669, #34d399);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+  transform: translateY(-2px);
 }
 
+.add:active {
+  transform: scale(0.98);
+}
+
+.add::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
+}
+
+.add:active::after {
+  width: 200px;
+  height: 200px;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* 📋 Table Styling */
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 10px;
+  margin-top: 20px;
+  font-size: 14px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #f9fafb;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  animation: fadeInUp 0.8s ease;
+}
+
+/* Table Fade-Up Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 th, td {
-  border: 1px solid #ddd;
-  padding: 10px;
+  padding: 12px 14px;
   text-align: center;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 th {
-  background-color: #f0f0f0;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  color: #334155;
+  background-color: #ffffff;
+}
+
+/* Highlight alternate rows */
+tr:nth-child(even) td {
+  background-color: #f9fafb;
+}
+
+/* ✏️ Action Buttons */
+.edit-btn,
+.delete-btn {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
 }
 
 .edit-btn {
-   background-color: #1d4ed8;
-  color: white;
-  padding: 6px 10px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  width:80%;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
 }
+
+.edit-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+  transform: translateY(-2px);
+}
+
 .delete-btn {
-  background-color: red;
-  color: white;
-  padding: 6px 10px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  width:80%;
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
+
+.delete-btn:hover {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  transform: translateY(-2px);
+}
+
+/* 🧠 Empty Table Message */
+table td[colspan] {
+  background-color: #ffffff;
+  color: #dc2626;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    max-width: 94%;
+    padding: 25px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  .form-container input {
+    flex: 1 1 100%;
+    font-size: 14px;
+  }
+
+  .add {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  table {
+    font-size: 13px;
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  th, td {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+  }
+
+  .add {
+    border-radius: 8px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  .edit-btn,
+  .delete-btn {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
 }

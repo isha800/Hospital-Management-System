@@ -12,14 +12,18 @@ import { BloodDonor } from './components/blood-donor/blood-donor';
 import { ResetPassword } from './components/reset-password/reset-password';
 import { PatientDashboard } from './components/patient-dashboard/patient-dashboard';
 import { AiSymptomChecker } from './components/ai-symptom-checker/ai-symptom-checker';
+import { Home } from './components/home/home';
+import { DoctorHome } from './doctor-dashboard/doctor-home/doctor-home';
 
 export const routes: Routes = [
-{path:'', redirectTo:'/login',pathMatch:'full'},
+{path:'', redirectTo:'/home',pathMatch:'full'},
+{ path:"home",component:Home},
 { path:"login",component:Login},
 { path: "forgot-password", component: ForgotPasswordComponent },
  { path: 'reset-password', component: ResetPassword },
  { path:"patient-dashboard",component:PatientDashboard },
  { path:"AI-powered",component:AiSymptomChecker},
+ { path:"doctor-dashboard",component:DoctorHome},
  {path:"dashboard",component:Dashboard, canActivate: [AuthGuard],
 children:[
 { path:"doctor",component:Doctor},

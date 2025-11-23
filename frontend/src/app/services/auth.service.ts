@@ -48,7 +48,7 @@ export class AuthService {
     );
   }
 
-  /** 🩺 REGISTER (Doctor / Patient only) */
+  /**  REGISTER (Doctor / Patient only) */
   register(data: {
     name: string;
     email: string;
@@ -60,7 +60,7 @@ export class AuthService {
       .pipe(catchError(this.handleError));
   }
 
-  /** ❓ FORGOT PASSWORD (Send Reset Link) */
+  /**  FORGOT PASSWORD (Send Reset Link) */
   forgotPassword(email: string): Observable<any> {
     return this.http
       .post(`${this.baseUrl}/forgot-password`, { email })

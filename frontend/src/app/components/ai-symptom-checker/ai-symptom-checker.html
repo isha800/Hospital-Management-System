@@ -11,7 +11,7 @@
         placeholder="Describe or speak your symptoms (e.g., fever, cough, headache)..."
       ></textarea>
 
-      <!-- 🎙️ Voice Input Button -->
+      <!--  Voice Input Button -->
       <button
         type="button"
         class="mic-btn"
@@ -27,7 +27,7 @@
     </button>
   </section>
 
-  <!-- ✅ Show AI Result -->
+  <!--  Show AI Result -->
   @if (result) {
     <section class="ai-result">
       <h3>🩺 Possible Conditions:</h3>
@@ -60,13 +60,13 @@
       <h3>💡 General Advice:</h3>
       <p>{{ result.advice }}</p>
 
-      <!-- 🔊 Read Again Button -->
+      <!-- Read Again Button -->
       <button class="read-btn" (click)="speakResult(result)">🔊 Read Aloud Again</button>
     </section>
   }
 
-  <!-- ⚠️ Error Section -->
+  <!-- Error Section -->
   @if (errorMessage) {
-    <section class="error">⚠️ {{ errorMessage }}</section>
+    <section class="error"> {{ errorMessage }}</section>
   }
 </div>

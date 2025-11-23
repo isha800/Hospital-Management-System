@@ -1,18 +1,22 @@
 package com.Hospital.Management.System.entity;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class User {
 
-    // ---------- Primary Key ----------
+    //  Primary Key 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // ---------- Core Details ----------
+    // Core Details 
     @Column(unique = true, nullable = false)
     private String email;
 
@@ -22,31 +26,36 @@ public class User {
     private String password;
 
     @Column(nullable = false)
-    private String role; // 👈 Assigned from register form (ADMIN, DOCTOR, PATIENT)
+    private String role; //  ADMIN / DOCTOR / PATIENT
 
-    // ---------- Optional Details ----------
+    //  Optional Details 
     private String phone;
     private String gender;
     private String address;
 
-    // ✅ Added this field — each patient can be assigned to a doctor
-    @Column(name = "doctor_id")
-    private Long doctorId;
-
-    // ---------- Password Reset Feature ----------
+    // Password Reset Feature 
     @Column(name = "reset_token")
     private String resetToken;
 
-    // ---------- Timestamps ----------
+    // Timestamps 
     @CreationTimestamp
     private LocalDateTime createdAt;
 
-    // ---------- Constructors ----------
+    // Relationships 
+    
+    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "user"})
+    private MedDoctor doctorProfile;
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private Patient patientProfile;
+
+    //  Constructors 
     public User() {}
 
     public User(Long id, String email, String name, String password, String role,
                 String phone, String gender, String address,
-                LocalDateTime createdAt, String resetToken, Long doctorId) {
+                LocalDateTime createdAt, String resetToken) {
         this.id = id;
         this.email = email;
         this.name = name;
@@ -57,10 +66,9 @@ public class User {
         this.address = address;
         this.createdAt = createdAt;
         this.resetToken = resetToken;
-        this.doctorId = doctorId;
     }
 
-    // ---------- Getters and Setters ----------
+    //  Getters and Setters 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -85,12 +93,20 @@ public class User {
     public String getAddress() { return address; }
     public void setAddress(String address) { this.address = address; }
 
-    public Long getDoctorId() { return doctorId; }
-    public void setDoctorId(Long doctorId) { this.doctorId = doctorId; }
-
     public String getResetToken() { return resetToken; }
     public void setResetToken(String resetToken) { this.resetToken = resetToken; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    // Getters and Setters for Relationships
+    public MedDoctor getDoctorProfile() { return doctorProfile; }
+    public void setDoctorProfile(MedDoctor doctorProfile) {
+        this.doctorProfile = doctorProfile;
+    }
+
+    public Patient getPatientProfile() { return patientProfile; }
+    public void setPatientProfile(Patient patientProfile) {
+        this.patientProfile = patientProfile;
+    }
 }

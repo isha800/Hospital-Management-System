@@ -19,7 +19,7 @@ symptoms = '';
 
   constructor(private aiService: AiService, private ngZone: NgZone) {}
 
-  // 🧠 Analyze Symptoms
+  //  Analyze Symptoms
   analyzeSymptoms(): void {
     this.isLoading = true;
     this.errorMessage = '';
@@ -38,7 +38,7 @@ symptoms = '';
     });
   }
 
-  // 🎙️ Voice Input Logic
+  //  Voice Input Logic
   startVoiceRecognition(): void {
     const SpeechRecognition =
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -76,7 +76,7 @@ symptoms = '';
     this.recognition.start();
   }
 
-  // 🔊 Text-to-Speech (AI Voice Output)
+  //Text-to-Speech (AI Voice Output)
   speakResult(response: any): void {
     if (!window.speechSynthesis) {
       alert('Text-to-speech is not supported in your browser.');

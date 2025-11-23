@@ -4,11 +4,9 @@ import org.springframework.stereotype.Service;
 
 import com.Hospital.Management.System.dto.PatientDashboardResponse;
 import com.Hospital.Management.System.entity.Appointment;
-import com.Hospital.Management.System.entity.MedDoctor;
 import com.Hospital.Management.System.entity.Notification;
 import com.Hospital.Management.System.entity.User;
 import com.Hospital.Management.System.repository.AppointmentRepository;
-import com.Hospital.Management.System.repository.DoctorRepository;
 import com.Hospital.Management.System.repository.NotificationRepository;
 import com.Hospital.Management.System.repository.UserRepository;
 
@@ -24,50 +22,49 @@ public class PatientDashboardService {
     private AppointmentRepository appointmentRepo;
 
     @Autowired
-    private DoctorRepository doctorRepo;
-    @Autowired
     private NotificationRepository notificationRepo;
 
     public PatientDashboardResponse getDashboardSummary(String email) {
-        // ✅ Find patient by email
-        User patient = userRepo.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Patient not found"));
+        PatientDashboardResponse response = new PatientDashboardResponse();
 
-        // ✅ All appointments of this patient
-        List<Appointment> appointments = appointmentRepo.findByPatientId(patient.getId());
+        //  Step 1: Find patient safely
+        Optional<User> patientOpt = userRepo.findByEmail(email);
+        if (patientOpt.isEmpty()) {
+            // Return empty summary instead of exception
+            response.setNextAppointment(null);
+            response.setAssignedDoctor(null);
+            response.setTotalAppointments(0);
+            response.setNotifications(Collections.emptyList());
+            response.setUnreadCount(0);
+            return response;
+        }
 
-        // ✅ Next upcoming appointment
+        User patient = patientOpt.get();
+
+        // Step 2: All appointments of this patient
+        List<Appointment> appointments = appointmentRepo.findByPatientEmail(patient.getEmail());
+        response.setTotalAppointments(appointments.size());
+
+        // Step 3: Find next upcoming appointment
         Appointment nextAppointment = appointments.stream()
-                .filter(a -> a.getDate().isAfter(java.time.LocalDate.now()))
+                .filter(a -> a.getDate() != null && a.getDate().isAfter(java.time.LocalDate.now()))
                 .sorted(Comparator.comparing(Appointment::getDate))
                 .findFirst()
                 .orElse(null);
 
-        // ✅ Assigned doctor
-        MedDoctor assignedDoctor = null;
-        if (patient.getDoctorId() != null) {
-            assignedDoctor = doctorRepo.findById(patient.getDoctorId()).orElse(null);
-        }
-
-        // ✅ Latest 5 notifications
-        List<Notification> notifications = notificationRepo.findTop5ByTargetEmailOrderByDateDesc(email);
-
-        // ✅ Prepare response
-        PatientDashboardResponse response = new PatientDashboardResponse();
-
         if (nextAppointment != null) {
             response.setNextAppointment(Map.of(
-                    "doctorName", nextAppointment.getDoctorName(),
+                    "doctorName", Optional.ofNullable(nextAppointment.getDoctorName()).orElse("Not Assigned"),
                     "date", nextAppointment.getDate().toString(),
-                    "time", nextAppointment.getTime()
+                    "time", nextAppointment.getTime() != null ? nextAppointment.getTime().toString() : "N/A"
             ));
         } else {
             response.setNextAppointment(null);
         }
 
-        response.setTotalAppointments(appointments.size());
-
-        if (assignedDoctor != null) {
+        //  Step 4: Assigned doctor (if exists)
+        if (patient.getPatientProfile() != null && patient.getPatientProfile().getDoctor() != null) {
+            var assignedDoctor = patient.getPatientProfile().getDoctor();
             response.setAssignedDoctor(Map.of(
                     "name", assignedDoctor.getName(),
                     "specialization", assignedDoctor.getSpecialization()
@@ -76,12 +73,23 @@ public class PatientDashboardService {
             response.setAssignedDoctor(null);
         }
 
-        List<Map<String, String>> notifList = new ArrayList<>();
+        // Step 5: Notifications (latest 5)
+        List<Notification> notifications = notificationRepo.findByTargetEmailOrderByCreatedAtDesc(email);
+        List<Map<String, Object>> notifList = new ArrayList<>();
+
         for (Notification n : notifications) {
-            notifList.add(Map.of("message", n.getMessage()));
+            notifList.add(Map.of(
+                    "id", n.getId(),
+                    "message", n.getMessage(),
+                    "readFlag", n.isReadFlag(),
+                    "createdAt", n.getCreatedAt()
+            ));
         }
+
         response.setNotifications(notifList);
+        response.setUnreadCount((int) notifications.stream().filter(n -> !n.isReadFlag()).count());
 
         return response;
     }
+    
 }

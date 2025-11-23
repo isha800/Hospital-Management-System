@@ -1,0 +1,375 @@
+/* ====== GLOBAL ====== */
+.doctor-home {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(145deg, #f9fbff 0%, #eef3fa 50%, #e6efff 100%);
+  min-height: 100vh;
+  padding: 40px 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  color: #1e293b;
+  transition: all 0.3s ease-in-out;
+  overflow-x: hidden;
+}
+
+/* ====== HEADER ====== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 26px 40px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(229, 231, 235, 0.6);
+  transition: all 0.3s ease;
+}
+
+.header:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(37, 99, 235, 0.12);
+}
+
+.welcome h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e40af;
+}
+
+.welcome p {
+  margin-top: 5px;
+  font-size: 15px;
+  color: #64748b;
+}
+
+/* ====== LOGOUT BUTTON ====== */
+.logout-btn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border: none;
+  color: #fff;
+  padding: 10px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.logout-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45);
+}
+
+/* ====== STATS GRID ====== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+/* ====== STAT CARD ====== */
+.stat-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 32px 26px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  transition: all 0.4s ease-in-out;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 38px rgba(37, 99, 235, 0.12);
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.05), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.stat-card:hover::after {
+  opacity: 1;
+}
+
+/* ====== ICON STYLES ====== */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  margin: 0 auto 18px;
+  font-size: 34px;
+  color: #fff;
+  transition: all 0.4s ease;
+}
+
+.stat-card:hover .icon {
+  transform: scale(1.1) rotate(3deg);
+}
+
+/* ICON COLORS */
+.icon.patient {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+.icon.appointment {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  box-shadow: 0 6px 16px rgba(34, 197, 94, 0.35);
+}
+
+.icon.completed {
+  background: linear-gradient(135deg, #14b8a6, #0d9488);
+  box-shadow: 0 6px 16px rgba(20, 184, 166, 0.35);
+}
+
+.icon.pending {
+  background: linear-gradient(135deg, #facc15, #eab308);
+  box-shadow: 0 6px 16px rgba(250, 204, 21, 0.35);
+}
+
+.icon.upcoming-icon {
+  background: linear-gradient(135deg, #3b82f6, #1e40af);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+}
+
+/* ====== CARD TEXT ====== */
+.stat-card h4 {
+  font-size: 16px;
+  color: #475569;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.stat-card h2 {
+  font-size: 34px;
+  color: #1e293b;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 0;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover h2 {
+  color: #2563eb;
+}
+
+/* ====== UPCOMING APPOINTMENT ====== */
+.patient-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 8px 0 4px;
+}
+
+.appt-date {
+  font-size: 0.95rem;
+  color: #475569;
+  margin-bottom: 3px;
+}
+
+.appt-time {
+  font-size: 1rem;
+  color: #334155;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.no-appt {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  font-style: italic;
+  margin-top: 8px;
+}
+
+/* ====== ANALYTICS & AI SECTION ====== */
+.analytics-section {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 10px;
+}
+
+/* ===== CHARTS GRID ===== */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.chart-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px 28px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  transition: all 0.35s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.9s ease forwards;
+}
+
+.chart-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
+}
+
+.chart-card h4 {
+  text-align: center;
+  font-size: 17px;
+  color: #1e3a8a;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.chart-card:hover canvas {
+  filter: drop-shadow(0 0 10px rgba(37, 99, 235, 0.25));
+  transform: scale(1.02);
+  transition: all 0.3s ease;
+}
+
+/* ===== AI INSIGHT CARD ===== */
+.ai-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border-radius: 20px;
+  padding: 24px 28px;
+  border-left: 6px solid #2563eb;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.08);
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s ease forwards;
+}
+
+.ai-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(37, 99, 235, 0.12);
+}
+
+.ai-icon {
+  font-size: 42px;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-content h4 {
+  font-size: 18px;
+  color: #1e40af;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+.ai-content p {
+  font-size: 15px;
+  color: #334155;
+  margin: 4px 0;
+}
+
+.trend-up {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.trend-down {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* ===== LIVE PULSE FOR AI ===== */
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background-color: #16a34a;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ====== FADE-IN ANIMATION ====== */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+  .doctor-home {
+    padding: 30px;
+  }
+
+  .stats-grid {
+    gap: 24px;
+  }
+
+  .icon {
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+  }
+
+  .chart-card {
+    padding: 22px;
+  }
+
+  .ai-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .doctor-home {
+    padding: 24px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 26px;
+  }
+
+  .ai-card {
+    padding: 20px;
+  }
+}

@@ -1,40 +1,17 @@
 <nav class="navbar">
   <div class="logo">🏥 MediLink AI</div>
   <div class="nav-right">
-    <!-- 🔔 Notifications -->
-    <div class="notification-container">
-      <div class="notification-bell" (click)="toggleNotifications()" title="Notifications">
-        🔔
-        <span class="notif-count">{{ notifications.length }}</span>
-      </div>
-
-      @if (showNotifications) {
-        <div class="notification-dropdown">
-          @if (notifications.length === 0) {
-            <p class="empty">No new notifications</p>
-          } @else {
-            @for (n of notifications; track n) {
-              <div class="notif-item">
-                <p>{{ n.message }}</p>
-                <small>{{ n.date | date:'short' }}</small>
-              </div>
-            }
-          }
-        </div>
-      }
-    </div>
-    <!-- 🚪 Logout -->
     <button class="logout-btn" (click)="logout()">Logout</button>
   </div>
 </nav>
 
-<!-- ===================== HEADER ===================== -->
+<!-- HEADER -->
 <header class="header">
   <h2>👑 Welcome, <span>Admin</span></h2>
   <p class="subtitle">Here’s an overview of your hospital system</p>
 </header>
 
-<!-- ===================== DASHBOARD CARDS ===================== -->
+<!-- DASHBOARD CARDS -->
 <section class="cards">
   <div class="card home">
     <img src="home.png" alt="home" />
@@ -77,34 +54,98 @@
   </div>
 </section>
 
-<!-- ===================== ANALYTICS SECTION ===================== -->
-<section class="analytics-section">
-  <h2>📊 Analytics Overview</h2>
-  <div class="charts">
-    <div class="chart-card">
-      <h4>Appointments Per Day</h4>
-      <canvas baseChart
-              [data]="appointmentChartData"
-              [labels]="appointmentChartLabels"
-              [type]="'bar'">
-      </canvas>
-    </div>
+<!-- NOTIFICATION SECTION  -->
+<section class="notification-section">
+  <div class="card notification-card">
+    <h3> Send Notification to Patient</h3>
+    <form (ngSubmit)="sendNotification()" #notifForm="ngForm" class="notification-form">
+      <div class="form-group">
+        <label>Patient Email</label>
+        <input
+          type="email"
+          name="targetEmail"
+          [(ngModel)]="targetEmail"
+          placeholder="Enter patient email"
+          required
+          class="form-control"
+        />
+      </div>
 
-    <div class="chart-card">
-      <h4>Doctors vs Patients</h4>
-      <canvas baseChart
-              [data]="userChartData"
-              [labels]="userChartLabels"
-              [type]="'doughnut'">
-      </canvas>
-    </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea
+          name="message"
+          [(ngModel)]="message"
+          placeholder="Enter notification message"
+          required
+          class="form-control"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="sendingNotification || !notifForm.valid"
+        class="btn-primary"
+      >
+        {{ sendingNotification ? 'Sending...' : 'Send Notification' }}
+      </button>
+    </form>
   </div>
 </section>
 
-<!-- ===================== UPCOMING APPOINTMENTS ===================== -->
+<!-- ANALYTICS SECTION  -->
+<section class="analytics-section">
+  <h2>📊 Analytics Overview</h2>
+  <div class="charts">
+    <!-- Bar Chart -->
+    <div class="chart-card">
+      <h4>📅 Appointments Per Day</h4>
+      <canvas
+        baseChart
+        [data]="appointmentChartData"
+        [options]="chartOptions"
+        [legend]="true"
+        [type]="'bar'">
+      </canvas>
+    </div>
+
+    <!-- Pie Chart -->
+    <div class="chart-card">
+      <h4>👨‍⚕️ Doctors vs Patients</h4>
+      <canvas
+        baseChart
+        [data]="userChartData"
+        [options]="chartOptions"
+        [legend]="true"
+        [type]="'pie'">
+      </canvas>
+    </div>
+
+    <!-- LINE CHART  -->
+    <div class="chart-card">
+      <h4>📈 Weekly Appointment Trends</h4>
+
+    @if ((weeklyChartData.labels ?? []).length > 0) {
+  <canvas
+    baseChart
+    [data]="weeklyChartData"
+    [options]="chartOptions"
+    [legend]="true"
+    [type]="'line'">
+  </canvas>
+} @else {
+  <div class="no-data-card">
+    <p class="no-data-text">No data available for weekly trends.</p>
+  </div>
+}
+    </div>
+  </div> 
+</section>
+
+<!--  UPCOMING APPOINTMENT -->
 <section class="appointments-section">
   <h2>📅 Upcoming Appointments</h2>
-
   <table class="appointments-table">
     <thead>
       <tr>
@@ -131,6 +172,20 @@
       }
     </tbody>
   </table>
+</section>
+
+<!--  AI PREDICTION SECTION  -->
+<section class="ai-card">
+  <div class="ai-icon">
+    <i class="fa-solid fa-robot"></i>
+  </div>
+  <div class="ai-content">
+    <h4>🤖 AI Appointment Forecast</h4>
+    <p>Expected Appointments Next Week: <strong>{{ aiPrediction.total }}</strong></p>
+    <p [ngClass]="{'trend-up': aiPrediction.trend > 0, 'trend-down': aiPrediction.trend < 0}">
+      📈 Trend: {{ aiPrediction.trend > 0 ? '+' : '' }}{{ aiPrediction.trend }}%
+    </p>
+  </div>
 </section>
 
 <router-outlet></router-outlet>

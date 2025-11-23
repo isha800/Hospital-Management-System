@@ -12,7 +12,7 @@ export class MyProfile implements OnInit {
    user: any = {}; // profile info from backend
   email: string = ''; // logged-in user’s email
 
-  // ========= UI STATES =========
+  //  UI STATES 
   editMode = false;
   isLoading = true;
   successMessage = '';
@@ -24,16 +24,14 @@ export class MyProfile implements OnInit {
     this.detectLoggedInUser();
   }
 
-  /**
-   * ✅ Detect logged-in user safely from localStorage
-   */
+  
   private detectLoggedInUser(): void {
     try {
       const storedUser = localStorage.getItem('user');
 
-      // ✅ Prevent parsing invalid JSON
+    
       if (!storedUser || storedUser === 'undefined' || storedUser === 'null') {
-        console.warn('⚠️ No valid user data found in localStorage.');
+        console.warn(' No valid user data found in localStorage.');
         this.errorMessage = 'User not logged in.';
         this.isLoading = false;
         return;
@@ -41,25 +39,23 @@ export class MyProfile implements OnInit {
 
       const parsedUser = JSON.parse(storedUser);
 
-      // ✅ Validate object & email
+     
       if (parsedUser && parsedUser.email) {
         this.email = parsedUser.email;
-        console.log('✅ Logged in as:', this.email);
+        console.log(' Logged in as:', this.email);
         this.loadUserProfile();
       } else {
         this.errorMessage = 'Invalid user data.';
         this.isLoading = false;
       }
     } catch (error) {
-      console.error('❌ Error reading user from localStorage:', error);
+      console.error(' Error reading user from localStorage:', error);
       this.errorMessage = 'Unable to detect logged-in user.';
       this.isLoading = false;
     }
   }
 
-  /**
-   * ✅ Load profile from backend
-   */
+ 
   loadUserProfile(): void {
     if (!this.email) {
       this.errorMessage = 'No user email found.';
@@ -75,28 +71,24 @@ export class MyProfile implements OnInit {
       next: (data) => {
         this.user = data;
         this.isLoading = false;
-        console.log('✅ Profile loaded:', this.user);
+        console.log(' Profile loaded:', this.user);
       },
       error: (err) => {
-        console.error('❌ Failed to load user profile:', err);
+        console.error(' Failed to load user profile:', err);
         this.errorMessage = err.error?.message || 'Failed to load user profile.';
         this.isLoading = false;
       }
     });
   }
 
-  /**
-   * ✅ Enable Edit Mode
-   */
+ 
   enableEdit(): void {
     this.editMode = true;
     this.successMessage = '';
     this.errorMessage = '';
   }
 
-  /**
-   * ✅ Cancel Editing
-   */
+  
   cancelEdit(): void {
     this.editMode = false;
     this.successMessage = '';
@@ -104,9 +96,7 @@ export class MyProfile implements OnInit {
     this.loadUserProfile();
   }
 
-  /**
-   * ✅ Save Updated Profile
-   */
+ 
   saveProfile(): void {
     if (!this.email) {
       this.errorMessage = 'Cannot save: user not found.';
@@ -119,12 +109,12 @@ export class MyProfile implements OnInit {
       next: (data) => {
         this.user = data;
         this.editMode = false;
-        this.successMessage = '✅ Profile updated successfully!';
+        this.successMessage = ' Profile updated successfully!';
         this.errorMessage = '';
         setTimeout(() => (this.successMessage = ''), 4000);
       },
       error: (err) => {
-        console.error('❌ Profile update failed:', err);
+        console.error(' Profile update failed:', err);
         this.errorMessage =
           err.error?.message || 'Profile update failed. Please try again.';
       }

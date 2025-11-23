@@ -1,0 +1,113 @@
+<div class="doctor-home">
+
+  <!-- HEADER  -->
+  <div class="header">
+    <div class="welcome">
+      <h2>👨‍⚕️ Welcome, {{ doctor.name || 'Doctor' }}</h2>
+      <p>Here’s your personalized hospital dashboard</p>
+    </div>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+
+  <!--  DASHBOARD SUMMARY CARDS  -->
+  <div class="stats-grid">
+
+    <!-- Total Patients -->
+    <div class="stat-card fade-in" style="animation-delay: 0.1s">
+      <div class="icon patient"><i class="fa-solid fa-user-injured"></i></div>
+      <h4>Total Patients</h4>
+      <h2>{{ stats.totalPatients }}</h2>
+    </div>
+
+    <!-- Today's Appointments -->
+    <div class="stat-card fade-in" style="animation-delay: 0.2s">
+      <div class="icon appointment"><i class="fa-solid fa-calendar-check"></i></div>
+      <h4>Today's Appointments</h4>
+      <h2>{{ stats.todayAppointments }}</h2>
+    </div>
+
+    <!-- Completed Appointments -->
+    <div class="stat-card fade-in" style="animation-delay: 0.3s">
+      <div class="icon completed"><i class="fa-solid fa-circle-check"></i></div>
+      <h4>Completed Appointments</h4>
+      <h2>{{ stats.completedAppointments }}</h2>
+    </div>
+
+    <!-- Pending Prescriptions -->
+    <div class="stat-card fade-in" style="animation-delay: 0.4s">
+      <div class="icon pending"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+      <h4>Pending Prescriptions</h4>
+      <h2>{{ stats.pendingPrescriptions }}</h2>
+    </div>
+
+    <!--  Upcoming Appointment -->
+    <div class="stat-card upcoming fade-in" style="animation-delay: 0.5s">
+      <div class="icon upcoming-icon"><i class="fa-solid fa-clock"></i></div>
+      <h4>Upcoming Appointment</h4>
+
+      @if (nextAppointment) {
+        <p class="patient-name">👤 {{ nextAppointment.patientName }}</p>
+        <p class="appt-date">📅 {{ formatAppointmentDate(nextAppointment.date) }}</p>
+        <p class="appt-time">🕒 {{ formatAppointmentTime(nextAppointment.time) }}</p>
+      } @else {
+        <p class="no-appt">No upcoming appointments</p>
+      }
+    </div>
+  </div>
+
+  <!-- ====== ANALYTICS & AI INSIGHTS SECTION ====== -->
+  <div class="analytics-section">
+          <h2>📊 Overview Analytics</h2>
+    <!-- ===== CHARTS GRID ===== -->
+    <div class="charts-grid">
+         
+      <!-- Weekly Appointments (Line Chart) -->
+      <div class="chart-card fade-in" style="animation-delay: 0.6s">
+        <h4>📈 Weekly Appointments</h4>
+        <canvas baseChart
+          [data]="weeklyChartData"
+          [options]="chartOptions"
+          [legend]="true"
+          [type]="'line'">
+        </canvas>
+      </div>
+
+      <!-- Completed vs Pending (Pie Chart) -->
+      <div class="chart-card fade-in" style="animation-delay: 0.7s">
+        <h4> Completed vs Pending</h4>
+        <canvas baseChart
+          [data]="statusChartData"
+          [options]="chartOptions"
+          [legend]="true"
+          [type]="'pie'">
+        </canvas>
+      </div>
+
+      <!-- Monthly Patient Growth (Bar Chart) -->
+      <div class="chart-card fade-in" style="animation-delay: 0.8s">
+        <h4>📊 Monthly Patient Growth</h4>
+        <canvas baseChart
+          [data]="patientChartData"
+          [options]="chartOptions"
+          [legend]="true"
+          [type]="'bar'">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- AI INSIGHT CARD ===== -->
+    <div class="ai-card fade-in" style="animation-delay: 0.9s">
+      <div class="ai-icon">
+        <i class="fa-solid fa-robot"></i>
+      </div>
+      <div class="ai-content">
+        <h4>🤖 AI Prediction <span class="live-dot"></span></h4>
+        <p>Expected Appointments Next Week: <strong>{{ aiPrediction.total }}</strong></p>
+        <p [ngClass]="{'trend-up': aiPrediction.trend > 0, 'trend-down': aiPrediction.trend < 0}">
+          📈 Trend: {{ aiPrediction.trend > 0 ? '+' : '' }}{{ aiPrediction.trend }}%
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
